@@ -1,12 +1,15 @@
 const nodemailer = require('nodemailer');
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
+
+const SMTP_USER = process.env.SMTP_USER;
+const SMTP_APP_PASSWORD = process.env.SMTP_APP_PASSWORD;
 
 //transport objeto que gestiona la conexion
 const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
-        user: 'zootropolisprotectoradeanimale@gmail.com',
-        pass: 'khlt hkpd zzgx ipar'
+        user: SMTP_USER,
+        pass: SMTP_APP_PASSWORD
     },
     tls: {
         rejectUnauthorized: false
@@ -16,8 +19,12 @@ const transporter = nodemailer.createTransport({
 //funcion que recibe un destinario, un asunto y un html 
 const sendMail = async (destinario, asunto, html) => {
     try {
+        if (!SMTP_USER || !SMTP_APP_PASSWORD) {
+            throw new Error('Configura SMTP_USER y SMTP_APP_PASSWORD en server/.env');
+        }
+
         const mailOptions = { //objeto con las opciones del correo 
-            from: 'zootropolisprotectoradeanimale@gmail.com', //direccion remitente
+            from: SMTP_USER, //direccion remitente
             to: destinario, //destinario 
             subject: asunto,
             html,
@@ -49,15 +56,17 @@ function generateRegistrationEmail(title, subtitle, textBoton, link) {
     <div style="
         max-width: 600px;
         margin: 0 auto;
-        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        background-color: #f7f5ee;
+        background-image: linear-gradient(135deg, #f7f5ee 0%, #e8ebdf 100%);
         border-radius: 20px;
         padding: 40px 30px;
-        font-family: 'Poppins', sans-serif;
+        font-family: Arial, Helvetica, sans-serif;
         box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     ">
         <!-- Header con gradiente -->
         <div style="
-            background: linear-gradient(135deg, #94b9ff 0%, #e07a68 100%);
+            background-color: #68775e;
+            background-image: linear-gradient(135deg, #68775e 0%, #53644c 100%);
             border-radius: 15px 15px 0 0;
             padding: 25px;
             text-align: center;
@@ -76,14 +85,12 @@ function generateRegistrationEmail(title, subtitle, textBoton, link) {
 
         <!-- Logo -->
         <div style="text-align: center; margin: 20px 0 30px 0;">
-            <img src="cid:logo" style="
+            <img src="cid:logo" width="180" style="
                 display: block;
-                border-radius: 50%;
-                width: 120px;
-                height: 120px;
+                width: 180px;
+                max-width: 100%;
+                height: auto;
                 margin: 0 auto;
-                border: 5px solid white;
-                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             " alt="Logo Zootropolis"/>
         </div>
 
@@ -98,7 +105,7 @@ function generateRegistrationEmail(title, subtitle, textBoton, link) {
             <p style="
                 font-size: 16px;
                 line-height: 1.6;
-                color: #555;
+                color: #384536;
                 text-align: center;
                 margin: 0;
             ">
@@ -110,21 +117,22 @@ function generateRegistrationEmail(title, subtitle, textBoton, link) {
         <div style="text-align: center; margin: 30px 0;">
             <a href="${link ? link : 'http://localhost:3000'}" style="
                 display: inline-block;
-                background: linear-gradient(135deg, #94b9ff 0%, #e07a68 100%);
+                background-color: #68775e;
+                background-image: linear-gradient(135deg, #68775e 0%, #53644c 100%);
                 color: #FFFFFF;
                 border: none;
                 padding: 18px 40px;
                 border-radius: 50px;
                 font-size: 18px;
                 font-weight: 600;
-                font-family: 'Poppins', sans-serif;
+                font-family: Arial, Helvetica, sans-serif;
                 text-align: center;
                 text-decoration: none;
-                box-shadow: 0 6px 20px rgba(36, 126, 171, 0.4);
+                box-shadow: 0 6px 20px rgba(83, 100, 76, 0.24);
                 transition: all 0.3s ease;
                 letter-spacing: 0.5px;
-            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(36, 126, 171, 0.6)';" 
-               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(36, 126, 171, 0.4)';">
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(83, 100, 76, 0.30)';" 
+               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(83, 100, 76, 0.24)';">
                 ${textBoton}
             </a>
         </div>
@@ -144,7 +152,7 @@ function generateRegistrationEmail(title, subtitle, textBoton, link) {
                 text-align: center;
                 line-height: 1.5;
             ">
-                ⚠️ <strong>Importante:</strong> Este enlace expirará en 24 horas por seguridad.
+                ⚠️ <strong>Importante:</strong> Este enlace expirará en 1 hora por seguridad.
             </p>
         </div>
 
@@ -156,7 +164,7 @@ function generateRegistrationEmail(title, subtitle, textBoton, link) {
             border-top: 2px solid #e0e0e0;
         ">
             <h3 style="
-                color: #247eab;
+                color: #53644c;
                 font-size: 20px;
                 margin: 0 0 5px 0;
                 font-weight: 600;

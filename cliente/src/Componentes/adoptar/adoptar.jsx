@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./adoptar.css";
+import { useNavigate } from "react-router-dom";
 
 function formatearTamano(tamano) {
   const formatos = {
@@ -30,7 +31,6 @@ function formatearEstado(estado) {
   
   return formatos[estado] || estado;
 }
-
 
 function calcularEdad(fechaNac) {
   const nacimiento = new Date(fechaNac);
@@ -120,6 +120,14 @@ const Adoptar = () => {
 
     /****************Busqueda ************/
     const [busqueda, setBusqueda] = useState("");
+
+    const navigate = useNavigate();
+    
+    //metodo que te hace navegar a otra pagina o ruta cuando se hace click en la tarjeta 
+    //define una funcion llamada handleClickCard que recibe un parametro 
+    const handleClickCard = (animalId) => {
+         navigate(`/masInfo/${animalId}`);
+    }
 
     //no es necesario que el usuario haga click en nada, se ejecuta automaticamente 
     useEffect(() => {
@@ -285,9 +293,6 @@ const Adoptar = () => {
 
       </div>
       
-
-      
-
       {/*Un article es un elemento semantico que sirve para agrupar un bloque de contenido que tiene sentido por si mismo 
         animalesArray es un array probablemento y map recorre el array y devuelve un nuevo elemento jsx para cada perro 
         a representa a un animal individual
@@ -295,7 +300,7 @@ const Adoptar = () => {
       <div className="lista-animales">
         
         {animalesArray.map((a) => (
-          <article className="card" key={a.id}> {/*Identificamos el perro por el id*/}
+          <article className="card" key={a.id} onClick={() => handleClickCard(a.id)} > {/*Identificamos el perro por el id*/}
 
             {a.urgente == 1 && (
               <div className="indicador-urgente" title="Adopción urgente">

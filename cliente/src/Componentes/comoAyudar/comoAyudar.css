@@ -1,0 +1,364 @@
+/* =====================================================
+   PÁGINA ¿CÓMO AYUDARNOS?
+===================================================== */
+
+.como-ayudar {
+    min-height: calc(100vh - 90px);
+    padding: 45px 40px 50px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+
+    /* COMBINACIÓN: Gradiente de arriba (azul pastel) a abajo (blanco) + Ola derecha */
+    background-image: 
+        /* 1. Ola azul fluida de la esquina superior derecha */
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none"><path fill="%23D0E0FB" opacity="0.8" d="M980,0 C1080,140 1230,190 1300,340 C1370,480 1260,620 1440,700 L1440,0 Z"/></svg>'),
+        /* 2. Degradado vertical: Azulito arriba -> Blanco puro abajo */
+        linear-gradient(to bottom, #eaf1fc 0%, #f4f8fe 40%, #ffffff 100%);
+    
+    background-repeat: no-repeat, no-repeat;
+    background-position: top right, center;
+    background-size: 55% 100%, 100% 100%;
+}
+
+
+/* =====================================================
+   ELEMENTOS DECORATIVOS DEL FONDO (SVG)
+===================================================== */
+
+.decoracion-svg {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    color: #c0d4f8; /* Azul suave del boceto */
+}
+
+/* Huella superior izquierda */
+.huella-top-left {
+    top: 40px;
+    left: 45px;
+    width: 95px;
+    height: 95px;
+    opacity: 0.45;
+    transform: rotate(-15deg);
+}
+
+/* Corazón flotante arriba izquierda */
+.corazon-top-left {
+    top: 140px;
+    left: 200px;
+    width: 28px;
+    height: 28px;
+    opacity: 0.4;
+}
+
+/* Corazón flotante derecha */
+.corazon-right {
+    top: 160px;
+    right: 55px;
+    width: 65px;
+    height: 65px;
+    opacity: 0.5;
+}
+
+/* Huella flotante abajo derecha */
+.huella-bottom-right {
+    bottom: 50px;
+    right: 320px;
+    width: 80px;
+    height: 80px;
+    opacity: 0.35;
+}
+
+/* Corazón pequeño abajo derecha */
+.corazon-bottom-right {
+    bottom: 60px;
+    right: 80px;
+    width: 50px;
+    height: 50px;
+    opacity: 0.35;
+}
+
+
+/* =====================================================
+   CABECERA
+===================================================== */
+
+.cabecera-ayuda {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 38px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.cabecera-ayuda h1 {
+    margin: 0;
+    color: #17365f;
+    font-size: 2.7rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.cabecera-ayuda h1::after {
+    content: "—  ♥  —";
+    display: block;
+    margin-top: 12px;
+    color: #ef806c;
+    font-size: 1.7rem;
+    font-weight: 500;
+    letter-spacing: 9px;
+}
+
+.cabecera-ayuda p {
+    max-width: 760px;
+    margin: 17px auto 12px;
+    color: #253858;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.cabecera-ayuda h3 {
+    margin: 0;
+    color: #17365f;
+    font-size: 1.18rem;
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   CONTENEDOR DE LAS TARJETAS
+===================================================== */
+
+.opciones-ayuda {
+    width: 100%;
+    max-width: 1285px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =====================================================
+   TARJETAS
+===================================================== */
+
+.opciones-ayuda > div {
+    min-height: 460px;
+    padding: 30px 35px 32px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid rgba(148, 185, 255, 0.12);
+    box-shadow: 0 8px 25px rgba(31, 55, 91, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.opciones-ayuda > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(31, 55, 91, 0.12);
+}
+
+
+/* CÍRCULOS DE LOS ICONOS */
+
+.icono-donar,
+.icono-acogida,
+.icono-voluntariado {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.icono-donar { background: #fde7e3; }
+.icono-acogida { background: #e3edff; }
+.icono-voluntariado { background: #e3f2f0; }
+
+.icono-donar img,
+.icono-acogida img,
+.icono-voluntariado img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* TÍTULOS DE LAS TARJETAS DE OPCIONES */
+
+.opciones-ayuda h2 {
+    margin: 0;
+    color: #17365f;
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.opciones-ayuda h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    margin: 10px auto 18px;
+    border-radius: 10px;
+}
+
+.tarjeta-donar h2::after { background: #ef806c; }
+.tarjeta-acogida h2::after { background: #94b9ff; }
+.tarjeta-voluntariado h2::after { background: #69aaa4; }
+
+.opciones-ayuda p {
+    max-width: 390px;
+    margin: 0 0 8px;
+    color: #253858;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+
+/* BOTONES */
+
+.opciones-ayuda button {
+    width: 255px;
+    margin-top: auto;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.tarjeta-donar button {
+    color: #ef806c;
+    background: #ffffff;
+    border: 2px solid #ef806c;
+}
+.tarjeta-donar button:hover {
+    color: #ffffff;
+    background: #ef806c;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(239, 128, 108, 0.25);
+}
+
+.tarjeta-acogida button {
+    color: #557fd2;
+    background: #ffffff;
+    border: 2px solid #6f96e8;
+}
+.tarjeta-acogida button:hover {
+    color: #ffffff;
+    background: #6f96e8;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(111, 150, 232, 0.25);
+}
+
+.tarjeta-voluntariado button {
+    color: #4c9993;
+    background: #ffffff;
+    border: 2px solid #69aaa4;
+}
+.tarjeta-voluntariado button:hover {
+    color: #ffffff;
+    background: #69aaa4;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(105, 170, 164, 0.25);
+}
+
+
+/* =====================================================
+   BLOQUE FINAL
+===================================================== */
+
+.target-footer {
+    width: 100%;
+    max-width: 1285px;
+    min-height: 125px;
+    margin: 28px auto 0;
+    padding: 15px 35px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    text-align: left;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #edf5ff, #f5f9ff);
+    border: 1px solid rgba(148, 185, 255, 0.12);
+    box-shadow: 0 6px 20px rgba(31, 55, 91, 0.06);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.target-footer .icono-pet-love {
+    width: 130px;
+    height: 95px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.target-footer .icono-pet-love img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.target-footer .texto-footer {
+    display: flex;
+    flex-direction: column;
+}
+
+.target-footer h3 {
+    margin: 0 0 6px;
+    color: #17365f;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.target-footer p {
+    margin: 0;
+    color: #52627a;
+    font-size: 1rem;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+    .opciones-ayuda {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+    .target-footer { max-width: 600px; }
+}
+
+@media (max-width: 600px) {
+    .como-ayudar { padding: 35px 18px 40px; }
+    .target-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px 18px;
+    }
+    .opciones-ayuda button { width: 100%; }
+}

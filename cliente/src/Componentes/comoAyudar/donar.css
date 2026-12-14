@@ -1,0 +1,484 @@
+/* =====================================================
+   PÁGINA DONAR
+===================================================== */
+.como-donar {
+    min-height: calc(100vh - 90px);
+    padding: 45px 40px 60px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(circle at 7% 25%, rgba(148, 185, 255, 0.18), transparent 25%),
+        radial-gradient(circle at 94% 30%, rgba(148, 185, 255, 0.16), transparent 27%),
+        #f5f8fd;
+}
+
+/* =====================================================
+   CABECERA (Icono a la izquierda, título a la derecha)
+===================================================== */
+.cabecera-donar {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto 45px;
+    display: flex;
+    justify-content: center;
+}
+
+.titulo-donar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.icono-donar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fde7e3;
+    flex-shrink: 0;
+}
+
+.icono-donar img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    display: block;
+}
+
+.texto-cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.texto-cabecera h1 {
+    margin: 0;
+    color: #17365f;
+    font-size: 2.7rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+.texto-cabecera h1::after {
+    content: "—  ♥  —";
+    display: block;
+    margin-top: 8px;
+    color: #ef806c;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 6px;
+    line-height: 1;
+}
+
+.texto-cabecera p {
+    max-width: 600px;
+    margin: 14px 0 0;
+    color: #253858;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   OPCIONES DE DONACIÓN
+===================================================== */
+.opciones-donar {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* =====================================================
+   TARJETAS
+===================================================== */
+.tarjeta-donacionUnica,
+.tarjeta-donacionRecurrente {
+    min-height: 560px;
+    padding: 30px 35px 32px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid rgba(148, 185, 255, 0.12);
+    box-shadow: 0 8px 25px rgba(31, 55, 91, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-donacionUnica:hover,
+.tarjeta-donacionRecurrente:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(31, 55, 91, 0.12);
+}
+
+/* =====================================================
+   ICONOS TARJETAS
+===================================================== */
+.icono-corazon,
+.icono-calendario {
+    width: 85px;
+    height: 85px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icono-corazon {
+    background: #fde7e3;
+}
+
+.icono-calendario {
+    background: #e3edff;
+}
+
+.icono-corazon img,
+.icono-calendario img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+}
+
+/* =====================================================
+   CABECERA DE LAS TARJETAS
+===================================================== */
+.cabecera-tarjeta-donacionUnica,
+.cabecera-tarjeta-donacionRecurrente {
+    margin-bottom: 15px;
+}
+
+.cabecera-tarjeta-donacionUnica h3,
+.cabecera-tarjeta-donacionRecurrente h3 {
+    margin: 0;
+    color: #17365f;
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.cabecera-tarjeta-donacionUnica p,
+.cabecera-tarjeta-donacionRecurrente p {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.cabecera-tarjeta-donacionUnica p {
+    color: #ef806c;
+}
+
+.cabecera-tarjeta-donacionRecurrente p {
+    color: #6f96e8;
+}
+
+.cabecera-tarjeta-donacionUnica h3::after,
+.cabecera-tarjeta-donacionRecurrente h3::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    margin: 10px auto 0;
+    border-radius: 10px;
+}
+
+.cabecera-tarjeta-donacionUnica h3::after {
+    background: #ef806c;
+}
+
+.cabecera-tarjeta-donacionRecurrente h3::after {
+    background: #6f96e8;
+}
+
+/* =====================================================
+   DESCRIPCIÓN Y TÍTULO DE CANTIDAD
+===================================================== */
+.tarjeta-donacionUnica > p,
+.tarjeta-donacionRecurrente > p {
+    max-width: 430px;
+    margin: 0 0 20px;
+    color: #253858;
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+.tarjeta-donacionUnica h4,
+.tarjeta-donacionRecurrente h4 {
+    margin: 0 0 15px;
+    color: #17365f;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+/* =====================================================
+   GRILLA DE CANTIDADES
+===================================================== */
+.cantidades-donaUnica,
+.cantidades-donaMensual {
+    width: 100%;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+/* Botones de cantidad */
+.boton-cantidad {
+    min-height: 42px;
+    padding: 8px 5px;
+    border-radius: 9px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cantidades-donaUnica .boton-cantidad {
+    color: #ef806c;
+    border: 1.5px solid #ef806c;
+}
+
+.cantidades-donaUnica .boton-cantidad:hover {
+    color: #ffffff;
+    background: #ef806c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(239, 128, 108, 0.22);
+}
+
+.cantidades-donaMensual .boton-cantidad {
+    color: #557fd2;
+    border: 1.5px solid #6f96e8;
+}
+
+.cantidades-donaMensual .boton-cantidad:hover {
+    color: #ffffff;
+    background: #6f96e8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(111, 150, 232, 0.22);
+}
+
+/* =====================================================
+   CAMPO OTRA CANTIDAD (Input con € integrado adentro)
+===================================================== */
+.campo-otra-cantidad {
+    grid-column: 1 / -1; /* Ocupa las 5 columnas enteras */
+    display: flex;
+    align-items: center;
+    height: 44px;
+    background: #ffffff;
+    border-radius: 9px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    transition: box-shadow 0.2s ease;
+}
+
+.cantidades-donaUnica .campo-otra-cantidad {
+    border: 1.5px solid #ef806c;
+}
+
+.cantidades-donaMensual .campo-otra-cantidad {
+    border: 1.5px solid #6f96e8;
+}
+
+.cantidades-donaUnica .campo-otra-cantidad:focus-within {
+    box-shadow: 0 0 0 3px rgba(239, 128, 108, 0.15);
+}
+
+.cantidades-donaMensual .campo-otra-cantidad:focus-within {
+    box-shadow: 0 0 0 3px rgba(111, 150, 232, 0.15);
+}
+
+.campo-otra-cantidad span {
+    color: #253858;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-right: 12px;
+    user-select: none;
+    line-height: 1;
+}
+
+.campo-otra-cantidad input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: none !important;
+    outline: none !important;
+    background: transparent;
+    color: #253858;
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 0;
+}
+
+.campo-otra-cantidad input::placeholder {
+    color: #8a98aa;
+    opacity: 1;
+}
+
+/* Quitar flechas por defecto de los inputs number */
+.campo-otra-cantidad input::-webkit-outer-spin-button,
+.campo-otra-cantidad input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.campo-otra-cantidad input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* =====================================================
+   BOTONES PRINCIPALES
+===================================================== */
+.tarjeta-donacionUnica > button,
+.tarjeta-donacionRecurrente > button {
+    width: 100%;
+    max-width: 320px;
+    margin-top: auto;
+    margin-bottom: 70px;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.tarjeta-donacionUnica > button {
+    color: #ffffff;
+    background: #ef806c;
+    border: 1.5px solid #ef806c;
+}
+
+.tarjeta-donacionUnica > button:hover {
+    background: #e9705d;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(239, 128, 108, 0.25);
+}
+
+.tarjeta-donacionRecurrente > button {
+    color: #ffffff;
+    background: #6f96e8;
+    border: 1.5px solid #6f96e8;
+}
+
+.tarjeta-donacionRecurrente > button:hover {
+    background: #5e86df;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(111, 150, 232, 0.25);
+}
+
+/* =====================================================
+   MENSAJE DONACIÓN RECURRENTE
+===================================================== */
+.mensaje-donacionRecurrente {
+    position: absolute;
+    left: 35px;
+    right: 35px;
+    bottom: 20px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    background: #f3f8ff;
+    border: 1px solid #dce9fb;
+    border-radius: 10px;
+    color: #17365f;
+}
+
+.mensaje-donacionRecurrente::before {
+    content: "i";
+    width: 24px;
+    height: 24px;
+    margin-right: 18px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #6f96e8;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    font-family: Arial, sans-serif;
+}
+
+.mensaje-donacionRecurrente p {
+    margin: 0;
+    color: #17365f;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 900px) {
+    .como-donar {
+        padding: 40px 25px 50px;
+    }
+
+    .opciones-donar {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        gap: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .como-donar {
+        padding: 30px 18px 40px;
+    }
+
+    .titulo-donar {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .icono-donar {
+        width: 85px;
+        height: 85px;
+    }
+
+    .icono-donar img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .texto-cabecera h1 {
+        font-size: 2rem;
+    }
+
+    .tarjeta-donacionUnica,
+    .tarjeta-donacionRecurrente {
+        padding: 25px 20px 28px;
+    }
+
+    .tarjeta-donacionUnica > button,
+    .tarjeta-donacionRecurrente > button {
+        max-width: 100%;
+        margin-bottom: 65px;
+    }
+
+    .mensaje-donacionRecurrente {
+        left: 20px;
+        right: 20px;
+        bottom: 18px;
+    }
+}

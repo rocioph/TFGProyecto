@@ -1,0 +1,474 @@
+/* ================================
+   Cabecera
+===================================*/
+.cabecera {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 1.5rem 2rem;
+  background:#94B9FF;
+  border: 2px solid #000000;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin: 1rem auto 3rem auto;
+  max-width: 50%;
+  margin-top: 4rem;
+}
+
+.cabecera h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #000000;
+  margin: 0;
+  letter-spacing: -0.5px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  align-items: center;
+}
+
+/* ================================
+   Lista de animales - CORREGIDO
+===================================*/
+.lista-animales {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 2rem;
+  padding: 0 1rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  justify-items: center;
+}
+
+/* ================================
+   Tarjeta de animal - CORREGIDO
+===================================*/
+.card {
+  position: relative;
+  background: rgba(248, 250, 252, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid #f1f5f9;
+  display: flex;
+  height: 500px;
+  width: 100%;
+  max-width: 600px;
+  align-items: center;
+  margin: 0;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Foto a la IZQUIERDA */
+.foto-contenedor {
+  width: 45%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.foto-contenedor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.card:hover .foto-contenedor img {
+  transform: scale(1.05);
+}
+
+/* Información a la DERECHA */
+.info {
+  width: 55%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ================================
+   Línea debajo del nombre
+===================================*/
+.nombre {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 1rem;
+  text-align: left;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.nombre::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #94b9ff, #e07a68);
+  border-radius: 2px;
+}
+
+/* Contenedor de la información (sin el botón) */
+.info-contenido {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Lista de datos */
+.detalles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+
+.detalle-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.detalle-label {
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 0.9rem;
+  flex-shrink: 0; /* Evita que se comprima */
+}
+
+.detalle-valor {
+  color: #1a202c;
+  font-weight: 500;
+  text-align: right;
+  flex-shrink: 0; /* Evita que se comprima */
+  margin-left: 1rem; /* Espacio entre label y valor */
+}
+
+/* Botón Adoptar - Tamaño mejorado */
+.btn-adoptar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: auto;
+  min-width: 150px;
+  max-width: 220px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  align-self: center;
+  margin-top: 3rem;
+  width: 80%;
+}
+
+.btn-adoptar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* ================================
+   Paginación
+===================================*/
+.paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding: 1.5rem;
+}
+
+.paginacion button {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #4a5568;
+}
+
+.paginacion button:hover:not(:disabled) {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+  transform: translateY(-1px);
+}
+
+.paginacion button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.paginacion span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+/* ================================
+   Mensajes de estado
+===================================*/
+.mensaje-cargando,
+.mensaje-error,
+.mensaje-vacio {
+  text-align: center;
+  font-size: 1.3rem;
+  margin-top: 4rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.mensaje-error {
+  color: #e53e3e;
+}
+
+.cabecera-nombre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+@keyframes bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+
+/* ================================
+FILTRO
+===================================*/
+.contenedor-filtro {
+  position: relative; /* Necesario para colocar el panel debajo del icono */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.icono-filtros {
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 8px;
+}
+
+.icono-filtros img,
+.icono-filtros svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.icono-filtros:hover {
+  transform: scale(1.1);
+  background: #ffffff;
+  border-color: #94b9ff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Alternativa: Panel de filtros en una sola línea */
+.filtros-panel {
+  position: absolute;
+  top: 60px; /* Altura debajo del icono */
+  left: 0;
+  background: white;
+  border-radius: 15px;
+  padding: 1.5rem;
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e2e8f0;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  z-index: 50; /* Para que flote sobre el resto */
+}
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 140px;
+}
+
+.filtro label {
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.filtro select {
+  padding: 0.6rem 0.8rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.85rem;
+  color: #4a5568;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* ================================
+   Contenedor de Búsqueda y Filtro
+===================================*/
+.contenedor-busqueda-filtro {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Puedes usar space-between si prefieres separación total */
+  gap: 1rem; /* Espacio entre el filtro y el buscador */
+  max-width: 1300px;
+  min-height: 120px;
+  margin: 0 auto 2rem auto;
+  padding: 0 1rem;
+  flex-wrap: wrap; /* Hace que se adapte en pantallas pequeñas */
+  position: relative;
+}
+
+
+/* Buscador con lupa */
+.buscador-con-lupa {
+  position: relative;
+  flex: 1;
+  max-width: 500px;
+}
+
+.campo-busqueda {
+  width: 100%;
+  padding: 0.8rem 3rem 0.8rem 1.2rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.campo-busqueda:focus {
+  outline: none;
+  border-color: #94b9ff;
+  box-shadow: 0 4px 15px rgba(148, 185, 255, 0.3);
+}
+
+.campo-busqueda::placeholder {
+  color: #a0aec0;
+}
+
+.lupa {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #64748b;
+  width: 35px;  /* ← Más pequeña */
+  height: 35px; /* ← Más pequeña */
+  pointer-events: none;
+}
+
+/* ================================
+   Responsive
+===================================*/
+@media (max-width: 768px) {
+  .cabecera h1 {
+    font-size: 2rem;
+  }
+  
+  .lista-animales {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0;
+  }
+  
+  
+  .foto-contenedor {
+    width: 100%;
+    height: 250px; /* Más alta en móvil */
+  }
+  
+  .info {
+    width: 100%;
+  }
+  
+  .btn-adoptar {
+    width: 100%;
+    max-width: none;
+    align-self: stretch;
+  }
+
+  .filtros-panel {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .filtro {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .filtro select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .cabecera h1 {
+    font-size: 1.7rem;
+  }
+  
+  .lista-animales {
+    grid-template-columns: 1fr;
+    padding: 0 0.5rem;
+    align-items: start;
+  }
+  
+  .info {
+    padding: 1.2rem;
+  }
+  
+  .foto-contenedor {
+    height: 220px;
+  }
+  
+  .detalle-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+  
+  .detalle-valor {
+    text-align: left;
+    margin-left: 0;
+  }
+}

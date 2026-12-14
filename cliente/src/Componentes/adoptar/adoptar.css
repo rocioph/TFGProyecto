@@ -461,6 +461,7 @@ FILTRO
     flex-direction: column;
     height: auto;
     min-height: auto;
+    cursor: pointer;
   }
   
   .foto-contenedor {

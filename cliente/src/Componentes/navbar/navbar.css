@@ -1,353 +1,372 @@
-/* navbar.css - VERSIÓN MEJORADA */
-* {
-  margin: 0;
-  padding: 0;
+:root {
+  --crema: #f7f5ee;
+  --verde: #68775e;
+  --verde-oscuro: #53644c;
+  --texto: #384536;
+  --borde-suave: rgba(83, 100, 76, 0.18);
+}
+
+/* Barra integrada con el fondo de la home */
+.navbar {
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  min-height: 88px;
+  padding: 12px 30px;
+  box-sizing: border-box;
+  background: var(--crema);
+  border: 0;
+  box-shadow: none;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.nav-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding-left: 270px;
   box-sizing: border-box;
 }
 
-.navbar {
-  background-color: rgba(217, 217, 217, 0.95); /* Gris con transparencia */
-  backdrop-filter: blur(8px); /* Efecto vidrio */
-  padding: 1rem 2rem;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1); /* Sombra más suave */
-  width: 100%;
-  border-bottom: 3px solid #4facfe; /* Conexión con el fondo */
-}
-
-
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1400px; /* Aumenté el ancho máximo */
-  margin: 0 0 0 auto; /* Empuja todo hacia la derecha */
-  padding-right: 2rem; /* Espacio extra a la derecha */
-}
-
-.nav-links {
-  display: flex;
-  list-style: none;
-  gap: 2.5rem; /* Más espacio entre enlaces */
-  margin-left: auto; /* Empuja los enlaces hacia la derecha */
-  margin-right: 3rem; /* Espacio antes de los botones */
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #333333;
-  font-weight: 500;
-  font-size: 1.1rem; /* Texto un poco más grande */
-  padding: 0.6rem 1rem;
-  border-radius: 6px;
-  transition: all 0.3s ease;
-  position: relative;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  white-space: nowrap; /* Evita que el texto se divida en varias líneas */
-}
-
-.nav-links a:hover {
-  background-color: rgba(79, 172, 254, 0.2); /* Azul del fondo */
-  transform: translateY(-2px);
-}
-
-.nav-links a::after {
-  content: '';
+/* Logo a la izquierda */
+.logo-container {
   position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: 0;
-  left: 50%;
-  background-color: #4facfe; /* Azul del fondo */
-  transition: all 0.3s ease;
-  transform: translateX(-50%);
-}
-
-.nav-links a:hover::after {
-  width: 80%;
-}
-
-/* ... (el resto de tu CSS se mantiene igual) ... */
-.nav-buttons {
-  display: flex;
-  gap: 1rem;
-}
-
-.btn {
-  padding: 0.9rem 1.8rem; /* Un poco más de padding para mejor aspecto */
-  border-radius: 8px; /* Bordes más redondeados */
-  border: none;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  display: inline-block;
-  text-align: center;
-  position: relative;
-  overflow: hidden; /* Para el efecto de onda */
-}
-
-/* Efecto de onda al hacer hover */
-.btn::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
+  top: 50%;
   left: 0;
-  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
-  transform: scale(0);
-  transition: transform 0.5s ease;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.btn:hover::after {
-  transform: scale(2);
-}
-
-/* Botón de Login - Versión outline */
-.btn-login {
-  background-color: #94B9FF;
-  color: white;
-  box-shadow: 0 4px 12px rgba(148, 185, 255, 0.3);
-  font-weight: 600;
-}
-
-.btn-login:hover {
-  background-color: #94B9FF;
-  color: white;
-  transform: translateY(-3px) scale(1.05); /* Efecto de levitación y aumento */
-  box-shadow: 0 5px 15px rgba(148, 185, 255, 0.4);
-}
-
-/* Botón de Registro - Versión sólida */
-.btn-register {
-  background-color: #94B9FF;
-  color: white;
-  box-shadow: 0 4px 12px rgba(148, 185, 255, 0.3);
-  font-weight: 600;
-}
-
-.btn-register:hover {
-  background-color: #7aa3ff; /* Azul un poco más oscuro */
-  transform: translateY(-3px) scale(1.05); /* Efecto de levitación y aumento */
-  box-shadow: 0 6px 18px rgba(148, 185, 255, 0.5);
-}
-
-/* Efecto de pulso al hacer hover en ambos botones */
-@keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
-}
-
-.btn:hover {
-  animation: pulse 0.5s ease;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: 210px;
+  transform: translateY(-50%);
 }
 
 .nav-logo {
-  height: 70px; /* ← Mucho más pequeño (era 30-45px) */
-  width: auto;
-  transition: transform 0.3s ease;
+  display: block;
+  width: 190px;
+  height: auto;
+  max-height: 64px;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
 }
 
-.logo-container {
+.logo-container:hover .nav-logo {
+  transform: scale(1.05);
+}
+
+.logo-text {
+  color: var(--verde-oscuro);
+  background: none;
+  font-size: 1.8rem;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  transition: color 0.2s ease;
+}
+
+.logo-container:hover .logo-text {
+  color: var(--verde);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  transform: none;
+}
+
+/* Enlaces de navegación */
+.nav-links {
   display: flex;
   align-items: center;
-  position: absolute;
-  left: 15px; /* ← Pegado al borde izquierdo */
-  top: 5px;  /* ← Pegado al borde superior */
-  z-index: 1000;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 24px;
+  color: var(--texto);
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: inherit;
   text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.nav-links a::after {
+  content: none;
+}
 
-/* ===== ESTILOS ACTUALIZADOS PARA EL MENÚ ADMIN ===== */
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--verde-oscuro);
+  background: rgba(104, 119, 94, 0.16);
+  outline: none;
+  transform: none;
+}
 
-/* Contenedor del menú admin */
-.admin-menu {
-  position: relative;
+/* Botones de acceso */
+.nav-buttons {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  margin-left: 1rem;
+  gap: 12px;
 }
 
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  overflow: hidden;
+  border: 1px solid var(--verde);
+  border-radius: 24px;
+  color: var(--verde-oscuro);
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn::after {
+  content: none;
+}
+
+.btn:hover {
+  animation: none;
+  transform: translateY(-1px);
+}
+
+.btn-login {
+  border-color: transparent;
+  color: var(--verde-oscuro);
+  background: transparent;
+  box-shadow: none;
+}
+
+.btn-login:hover {
+  color: var(--verde-oscuro);
+  background: rgba(104, 119, 94, 0.13);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-register {
+  border-color: var(--verde);
+  color: #fff;
+  background: var(--verde);
+  box-shadow: none;
+}
+
+.btn-register:hover {
+  border-color: var(--verde-oscuro);
+  color: #fff;
+  background: var(--verde-oscuro);
+  box-shadow: none;
+}
+
+/* Menús desplegables */
+.admin-menu,
 .usuario-menu {
   position: relative;
   display: flex;
   align-items: center;
-  margin-left: 1rem;
+  margin: 0;
 }
 
-/* Icono de admin - Negro y Gris */
 .icon {
-  background: none;
-  border: none;
-  color: #333333; /* Negro */
-  cursor: pointer;
-  padding: 0.6rem;
-  border-radius: 50%;
-  transition: all 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(148, 185, 255, 0.1); /* Fondo gris azulado claro */
-  border: 2px solid transparent;
+  padding: 10px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--verde-oscuro);
+  background: rgba(104, 119, 94, 0.12);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .icon:hover {
-  color: #000000; /* Negro más intenso */
-  background-color: rgba(148, 185, 255, 0.3); /* Gris azulado más oscuro */
-  transform: translateY(-2px) scale(1.05);
-  border-color: rgba(79, 172, 254, 0.3);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 0;
+  color: var(--verde-oscuro);
+  background: rgba(104, 119, 94, 0.22);
+  box-shadow: none;
+  transform: none;
 }
 
-/* Dropdown del administrador - Estilo actualizado */
 .dropdown {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 10px);
   right: 0;
-  background-color: rgba(217, 217, 217, 0.95); 
-  backdrop-filter: blur(8px); /* Efecto vidrio */
-  min-width: 280px; /* Un poco más ancho */
-  border-radius: 12px; /* Bordes más redondeados */
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15); /* Sombra más pronunciada */
-  padding: 0.8rem 0;
-  margin-top: 0.8rem;
   z-index: 1001;
-  animation: fadeIn 0.3s ease-in-out;
-  border: 1px solid rgba(148, 185, 255, 0.2);
+  min-width: 250px;
+  padding: 8px 0;
+  border: 1px solid var(--borde-suave);
+  border-radius: 16px;
+  background: var(--crema);
+  box-shadow: 0 10px 28px rgba(56, 69, 54, 0.12);
+  animation: aparecer 0.18s ease-out;
 }
 
-
-/* Triángulo del dropdown */
 .dropdown::before {
-  content: '';
-  position: absolute;
-  top: -8px;
-  right: 15px;
-  width: 0;
-  height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-bottom: 8px solid rgba(217, 217, 217, 0.95);
+  content: none;
 }
 
 .dropdown a,
 .dropdown button {
+  position: relative;
   display: block;
   width: 100%;
-  padding: 0.9rem 1.5rem;
-  text-decoration: none;
-  color: #333333; /* Negro */
-  background: none;
-  border: none;
-  text-align: left;
+  padding: 11px 18px;
+  border: 0;
+  color: var(--texto);
+  background: transparent;
+  font-family: inherit;
   font-size: 0.95rem;
   font-weight: 500;
-  transition: all 0.3s ease;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  position: relative;
-  overflow: hidden;
-}
-
-.dropdown a:hover,
-.dropdown button:hover {
-  background-color: rgba(148, 185, 255, 0.2); /* Azul claro al hover */
-  color: #4facfe; /* Azul del texto */
-  padding-left: 2rem; /* Desplazamiento suave */
-  transform: translateX(5px);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .dropdown a::after,
 .dropdown button::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  background: radial-gradient(circle, rgba(79, 172, 254, 0.1) 0%, transparent 70%);
-  transform: scale(0);
-  transition: transform 0.5s ease;
-  border-radius: 0;
-  pointer-events: none;
+  content: none;
 }
 
-.dropdown a:hover::after,
-.dropdown button:hover::after {
-  transform: scale(1);
+.dropdown a:hover,
+.dropdown button:hover {
+  padding-left: 18px;
+  color: var(--verde-oscuro);
+  background: rgba(104, 119, 94, 0.12);
+  transform: none;
 }
 
-/* Separador para el botón de cerrar sesión */
 .dropdown button {
-  border-top: 1px solid rgba(148, 185, 255, 0.3);
-  margin-top: 0.5rem;
-  padding-top: 1rem;
-  color: #e74c3c; /* Rojo para cerrar sesión */
-  font-weight: 600;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borde-suave);
+  color: #9a5147;
 }
 
 .dropdown button:hover {
-  background-color: rgba(231, 76, 60, 0.1); /* Rojo muy suave */
-  color: #c0392b; /* Rojo más oscuro */
+  color: #853f36;
+  background: rgba(154, 81, 71, 0.08);
 }
 
-/* Animación de entrada del dropdown */
-@keyframes fadeIn {
+@keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateY(-10px) scale(0.95);
+    transform: translateY(-5px);
   }
+
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .nav-container {
-    flex-direction: column;
-    gap: 1.5rem;
+/* Ajuste para tablet y móvil */
+@media (max-width: 1100px) {
+  .navbar {
+    padding: 12px 20px;
   }
-  
-  .nav-links {
+
+  .nav-container {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1rem;
+    gap: 12px;
+    padding: 70px 0 0;
   }
-  
+
+  .logo-container {
+    top: 0;
+    left: 50%;
+    width: 170px;
+    transform: translateX(-50%);
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .nav-links a {
+    padding: 0 11px;
+    font-size: 0.9rem;
+  }
+
   .nav-buttons {
-    width: 100%;
     justify-content: center;
   }
-  
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 10px 14px;
+  }
+
+  .nav-container {
+    padding-top: 66px;
+  }
+
+  .nav-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .logo-text {
+    font-size: 1.5rem;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-links a {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 0.84rem;
+  }
+
+  .nav-buttons {
+    width: 100%;
+  }
+
   .btn {
-    padding: 0.7rem 1.2rem; /* Ajuste de padding para móviles */
+    min-height: 40px;
+    padding: 0 17px;
   }
+}
 
-  .admin-menu {
-    margin-left: 0;
-    margin-top: 0.5rem;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-  .usuario-menu {
-    margin-left: 0;
-    margin-top: 0.5rem;
-  }
-  
-  .dropdown {
-    right: 50%;
-    transform: translateX(50%);
-    min-width: 250px;
-  }
-  
-  .dropdown::before {
-    right: 50%;
-    transform: translateX(50%);
-  }
-
 }

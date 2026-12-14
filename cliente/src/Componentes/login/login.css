@@ -1,476 +1,555 @@
-/* login.css - MISMO ESTILO QUE CAMBIAR CONTRASEÑA */
+/* ============================================================ */
+/* ===== CONTENEDOR PRINCIPAL ===== */
+/* ============================================================ */
+
 .login-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 80vh;
-    padding: 20px;
-    /* Mantener tu fondo original */
-    background: linear-gradient(135deg, #94b9ff 0%, #e07a68 100%);
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  padding: 16px 2rem;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
 }
+
+
+/* ============================================================ */
+/* ===== TARJETA DEL LOGIN ===== */
+/* ============================================================ */
 
 .login-form {
-    background: rgba(248, 250, 252, 0.95);
+    /* background: rgba(255, 255, 255, 0.92);*/
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-radius: 20px;
-    padding: 60px 50px;
+    padding: 1.5rem 3rem 2.8rem;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(10, 36, 99, 0.08), 0 8px 20px rgba(10, 36, 99, 0.05);
     width: 100%;
-    max-width: 500px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow: 
-        0 20px 40px rgba(0, 0, 0, 0.1),
-        0 8px 32px rgba(148, 185, 255, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    position: relative;
-    overflow: hidden;
-}
-
-.login-form::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(148, 185, 255, 0.1) 0%, transparent 70%);
-    animation: rotate 15s linear infinite;
-    pointer-events: none;
-}
-
-@keyframes rotate {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-.login-form h1 {
-    text-align: center;
-    margin-bottom: 40px;
-    color: #2C3E50;
-    font-size: 32px;
-    font-weight: 800;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    position: relative;
-}
-
-.login-form h1::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 4px;
-    background: linear-gradient(90deg, #94b9ff, #e07a68);
-    border-radius: 2px;
-}
-
-.login-form form {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+    max-width: 440px;
     position: relative;
     z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    animation: fadeInUp 0.6s ease-out;
+    margin-top: 0;
 }
 
-.form-group {
+/* ============================================================ */
+/* ===== HEADER CON ICONO - DENTRO DE LA TARJETA ===== */
+/* ============================================================ */
+
+.login-form .form-header {
     display: flex;
-    flex-direction: column;
-    position: relative;
+    justify-content: center;
+    margin-top: -40px;
+    margin-bottom: 0.5rem;
 }
+
+.login-form .form-header .header-icon {
+    background: var(--blanco);
+    font-size: 40px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(10, 36, 99, 0.1);
+    border: 2.5px solid var(--azul-logo);
+    line-height: 1;
+    display: inline-block;
+}
+
+/* ============================================================ */
+/* ===== TÍTULO CON ESTILO ===== */
+/* ============================================================ */
+
+.login-form h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 0.2rem;
+    margin-top: 0.5rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--azul-logo) 0%, var(--azul-claro) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================================ */
+/* ===== SUBTÍTULO ===== */
+/* ============================================================ */
+
+.login-form .subtitle {
+    text-align: center;
+    color: var(--gris-texto);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+    font-weight: 400;
+    padding-bottom: 1.2rem;
+    border-bottom: 2px dashed rgba(10, 36, 99, 0.06);
+}
+
+.login-form .subtitle span {
+    color: var(--azul-logo);
+    font-weight: 600;
+}
+
+/* ============================================================ */
+/* ===== ETIQUETAS CON ICONOS ===== */
+/* ============================================================ */
 
 .login-form label {
-    margin-bottom: 8px;
-    font-weight: 700;
-    color: #2F4F4F;
-    font-size: 16px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--negro);
+    margin-bottom: 0.4rem;
+    margin-top: 0.5rem;
 }
 
+.login-form label .label-icon {
+    font-size: 1.1rem;
+}
 
-.login-form input {
-    padding: 16px 20px;
-    border: 2px solid #E8E8E8;
-    border-radius: 12px;
-    font-size: 16px;
+/* ============================================================ */
+/* ===== INPUTS CON ESTILO ===== */
+/* ============================================================ */
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
     width: 100%;
-    box-sizing: border-box;
-    background: rgba(248, 250, 252, 0.8);
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.login-form input:focus {
+    padding: 0.85rem 1.2rem;
+    border: 2px solid var(--gris-claro);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: var(--transition);
+    background: var(--gris-fondo);
+    color: var(--negro);
     outline: none;
-    border-color: #94b9ff;
-    background: white;
-    box-shadow: 
-        0 4px 16px rgba(148, 185, 255, 0.3),
-        0 0 0 4px rgba(148, 185, 255, 0.1);
-    transform: translateY(-2px);
 }
 
-.login-form input::placeholder {
-    color: #A0A0A0;
+.login-form input[type="email"]:focus,
+.login-form input[type="password"]:focus {
+    border-color: var(--azul-logo);
+    background: var(--blanco);
+    box-shadow: 0 0 0 4px rgba(10, 36, 99, 0.08);
+    transform: translateY(-1px);
+}
+
+.login-form input[type="email"]::placeholder,
+.login-form input[type="password"]::placeholder {
+    color: #B0B8C4;
     font-weight: 400;
 }
 
-/* BOTÓN LOGIN - MISMO ESTILO */
-.btn-login-submit {
-    padding: 18px;
-    width: 60%;
-    margin: 20px auto 0;
-    display: block;
-    text-align: center;
-    background: linear-gradient(135deg, #94b9ff, #7aa3ff);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.4s ease;
-    box-shadow: 
-        0 6px 20px rgba(148, 185, 255, 0.4),
-        0 2px 4px rgba(0, 0, 0, 0.1);
+/* ============================================================ */
+/* ===== RECAPTCHA ===== */
+/* ============================================================ */
+
+.recaptcha-container {
+    display: flex;
+    justify-content: center;
+    margin: 1.2rem 0 0.5rem 0;
+    padding: 0.5rem;
+    background: rgba(10, 36, 99, 0.02);
+    border-radius: var(--radius-sm);
+    border: 1px dashed rgba(10, 36, 99, 0.08);
 }
 
-.btn-login-submit::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-    transition: left 0.5s ease;
-}
+/* ============================================================ */
+/* ===== ENLACE "OLVIDÉ CONTRASEÑA" ===== */
+/* ============================================================ */
 
-.btn-login-submit:hover::before {
-    left: 100%;
-}
-
-.btn-login-submit:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: 
-        0 12px 30px rgba(148, 185, 255, 0.5),
-        0 4px 8px rgba(0, 0, 0, 0.15);
-    background: linear-gradient(135deg, #7aa3ff, #94b9ff);
-}
-
-.btn-login-submit:active {
-    transform: translateY(-1px) scale(1);
-    box-shadow: 
-        0 4px 15px rgba(148, 185, 255, 0.4),
-        0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.btn-login-submit:disabled {
-    background: #CCCCCC;
-    transform: none;
-    box-shadow: none;
-    cursor: not-allowed;
-}
-
-/* LINKS  */
 .RecoverPassword-link {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 14px;
-    margin-bottom: 10px;
+    text-align: right;
+    margin: 0.5rem 0 1.2rem 0;
 }
 
 .RecoverPassword-link a {
-    color: #e07a68 !important;
-    text-decoration: none !important;
-    font-weight: bold !important;
+    color: var(--azul-suave);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
 }
 
 .RecoverPassword-link a:hover {
-    text-decoration: underline !important;
-    color: #94b9ff !important;
+    color: var(--azul-logo);
+    text-decoration: underline;
+    transform: translateX(3px);
 }
 
-.Register-link {
-    text-align: center;
-    margin-top: 15px;
-    color: #2C3E50;
-    font-size: 14px;
-}
+/* ============================================================ */
+/* ===== BOTÓN DE ENVÍO CON ESTILO ===== */
+/* ============================================================ */
 
-.Register-link a {
-    color: #e07a68 !important;
-    text-decoration: none !important;
-    font-weight: bold !important;
-}
-
-.Register-link a:hover {
-    text-decoration: underline !important;
-    color: #94b9ff !important;
-}
-
-/* MENSAJE DE ERROR - MISMO ESTILO */
-.error {
-    color: #ffffff;
-    font-weight: bold;
-    margin-top: 15px;
-    padding: 16px;
-    background: linear-gradient(135deg, rgba(220, 53, 69, 0.9), rgba(220, 53, 69, 0.7));
-    border: 2px solid #dc3545;
-    border-radius: 12px;
-    text-align: center;
-    animation: errorShake 0.5s ease-in-out;
-    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
-    backdrop-filter: blur(10px);
+.btn-login-submit {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--azul-logo) 0%, var(--azul-claro) 100%);
+    color: var(--blanco);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 20px rgba(10, 36, 99, 0.25);
     position: relative;
     overflow: hidden;
+    letter-spacing: 0.5px;
 }
 
-/* Efecto de brillo en el error */
-.error::before {
+.btn-login-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(10, 36, 99, 0.35);
+}
+
+.btn-login-submit:active {
+    transform: scale(0.97);
+}
+
+.btn-login-submit::after {
     content: '';
     position: absolute;
-    top: 0;
-    left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.3),
-        transparent
-    );
-    transition: left 0.7s ease-in-out;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    transform: scale(0);
+    transition: transform 0.5s ease;
+    border-radius: 50%;
     pointer-events: none;
 }
 
-.error:hover::before {
-    left: 100%;
+.btn-login-submit:hover::after {
+    transform: scale(2);
 }
 
-/* Animación de shake para llamar más la atención */
-@keyframes errorShake {
+/* ============================================================ */
+/* ===== ENLACE "REGÍSTRATE" ===== */
+/* ============================================================ */
+
+.Register-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--gris-texto);
+    padding-top: 1.2rem;
+    border-top: 2px dashed rgba(10, 36, 99, 0.06);
+}
+
+.Register-link a {
+    color: var(--azul-logo);
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+    position: relative;
+}
+
+.Register-link a::after {
+    content: '→';
+    display: inline-block;
+    transition: var(--transition);
+    margin-left: 4px;
+}
+
+.Register-link a:hover {
+    color: var(--rojo-logo);
+}
+
+.Register-link a:hover::after {
+    transform: translateX(4px);
+}
+
+/* ============================================================ */
+/* ===== MENSAJES DE ERROR ===== */
+/* ============================================================ */
+
+.error {
+    color: var(--rojo-logo);
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 0.8rem;
+    padding: 0.6rem 1rem;
+    background: var(--rojo-bg);
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--rojo-logo);
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
     0%, 100% { transform: translateX(0); }
-    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-    20%, 40%, 60%, 80% { transform: translateX(5px); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
 }
 
-/* Icono de error opcional */
-.error::after {
-    content: '⚠️';
-    margin-right: 8px;
-    font-size: 18px;
-}
+/* ============================================================ */
+/* ===== MENSAJE DE ÉXITO ===== */
+/* ============================================================ */
 
-/* MENSAJE DE ÉXITO - MISMO ESTILO */
 .success-message {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    margin-top: 20px;
-    padding: 24px;
-    background: linear-gradient(135deg, rgba(76, 175, 80, 0.25), rgba(76, 175, 80, 0.15));
-    border: 2px solid #4caf50;
-    border-radius: 16px;
-    animation: successCelebration 0.8s ease-out;
-    box-shadow: 
-        0 8px 25px rgba(76, 175, 80, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(15px);
-    position: relative;
-    overflow: hidden;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    animation: fadeInUp 0.5s ease-out;
 }
 
 .success-icon {
-    width: 32px;
-    height: 32px;
-    background: linear-gradient(135deg, #4caf50, #45a049);
-    color: white;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--verde-exito), #43A047);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
-    font-size: 16px;
-    animation: successIconPop 0.6s ease-in-out 0.3s both;
-    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
-    position: relative;
-    z-index: 2;
+    font-size: 3rem;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 25px rgba(46, 125, 50, 0.3);
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
 }
 
 .success-text {
-    color: #1b5e20;
+    font-size: 1.3rem;
     font-weight: 700;
-    font-size: 18px;
-    margin: 0;
-    text-align: center;
-    line-height: 1.4;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
-    position: relative;
-    z-index: 2;
+    color: var(--negro);
 }
 
-/* Efecto de brillo mejorado */
-.success-message::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.6),
-        transparent
-    );
-    transition: left 1s ease-in-out;
-    pointer-events: none;
+.success-text small {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--gris-texto);
+    margin-top: 0.3rem;
 }
 
-.success-message:hover::before {
-    left: 100%;
-}
+/* ============================================================ */
+/* ===== RESPONSIVE ===== */
+/* ============================================================ */
 
-/* Partículas de confeti (efecto opcional) */
-.success-message::after {
-    content: '🎉';
-    position: absolute;
-    font-size: 24px;
-    opacity: 0.3;
-    animation: confettiFloat 3s ease-in-out infinite;
-    top: 10px;
-    right: 15px;
-}
-
-/* Animaciones mejoradas */
-@keyframes successCelebration {
-    0% { 
-        opacity: 0; 
-        transform: translateY(-30px) scale(0.8); 
-    }
-    50% { 
-        transform: translateY(5px) scale(1.02); 
-    }
-    100% { 
-        opacity: 1; 
-        transform: translateY(0) scale(1); 
-    }
-}
-
-@keyframes successIconPop {
-    0% { 
-        transform: scale(0) rotate(-180deg); 
-        opacity: 0; 
-    }
-    70% { 
-        transform: scale(1.2) rotate(10deg); 
-    }
-    100% { 
-        transform: scale(1) rotate(0); 
-        opacity: 1; 
-    }
-}
-
-@keyframes confettiFloat {
-    0%, 100% { 
-        transform: translateY(0) rotate(0); 
-    }
-    33% { 
-        transform: translateY(-5px) rotate(120deg); 
-    }
-    66% { 
-        transform: translateY(3px) rotate(240deg); 
-    }
-}
-
-/* Efecto de borde luminoso */
-.success-message {
-    background: 
-        linear-gradient(135deg, rgba(76, 175, 80, 0.25), rgba(76, 175, 80, 0.15)),
-        radial-gradient(circle at top right, rgba(76, 175, 80, 0.3), transparent 70%),
-        radial-gradient(circle at bottom left, rgba(76, 175, 80, 0.2), transparent 70%);
-}
-
-/* RESPONSIVE - MISMO ESTILO */
-@media (max-width: 480px) {
+@media (max-width: 520px) {
     .login-form {
-        padding: 40px 25px;
-        margin: 20px;
+        padding: 1.5rem 1.5rem 2rem;
+        margin: 1rem;
+        border-radius: var(--radius-sm);
+        margin-top: 15px;
     }
-    
+
     .login-form h1 {
-        font-size: 28px;
-        margin-bottom: 30px;
+        font-size: 1.7rem;
     }
-    
+
     .btn-login-submit {
-        width: 80%;
-        padding: 16px;
+        font-size: 0.95rem;
+        padding: 0.85rem;
     }
-    
-    .success-message,
-    .error {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
+
+    .login-form input[type="email"],
+    .login-form input[type="password"] {
+        padding: 0.7rem 1rem;
+        font-size: 0.95rem;
     }
-    
-    .RecoverPassword-link,
-    .Register-link {
-        font-size: 23px;
+
+    .login-container .huella-3,
+    .login-container .huella-4,
+    .login-container .huella-5,
+    .login-container .huella-6,
+    .login-container .huella-7,
+    .login-container .huella-8,
+    .login-container .huella-9,
+    .login-container .huella-10,
+    .login-container .huella-11,
+    .login-container .huella-12,
+    .login-container .huella-13,
+    .login-container .huella-14,
+    .login-container .huella-15,
+    .login-container .huella-16,
+    .login-container .huella-17,
+    .login-container .huella-18,
+    .login-container .huella-19,
+    .login-container .huella-20 {
+        display: none;
+    }
+
+    .login-container .huella-1 {
+        font-size: 120px;
+        opacity: 0.08;
+    }
+
+    .login-container .huella-2 {
+        font-size: 100px;
+        opacity: 0.07;
+    }
+
+    .login-form .form-header .header-icon {
+        font-size: 32px;
+        padding: 6px 16px;
+    }
+
+    .login-form .form-header {
+        margin-top: -32px;
     }
 }
 
-/* ===== ESTILOS PARA CENTRAR reCAPTCHA ===== */
-.recaptcha-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 20px 0;
-    padding: 15px 0;
-    width: 100%;
-    background: rgba(248, 249, 250, 0.8);
-    border-radius: 12px;
-    border: 1px solid rgba(148, 185, 255, 0.3);
-    backdrop-filter: blur(5px);
-}
-
-/* Contenedor principal de reCAPTCHA */
-.g-recaptcha {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    margin: 0 auto !important;
-    transform: scale(0.95);
-    transform-origin: center center !important;
-}
-
-/* Para asegurar que el iframe de reCAPTCHA esté centrado */
-iframe[src*="google.com/recaptcha"] {
-    margin: 0 auto !important;
-    display: block !important;
-}
-
-/* Estilo para el div que envuelve reCAPTCHA */
-div[style*="width: 304px; height: 78px"] {
-    margin: 0 auto !important;
-}
-
-/* Estilos responsivos */
-@media (max-width: 480px) {
-    .g-recaptcha {
-        transform: scale(0.85);
-        transform-origin: center center !important;
+@media (max-width: 380px) {
+    .login-form {
+        padding: 1.5rem 1rem 1.5rem;
+        margin-top: 10px;
     }
-    
+
+    .login-form h1 {
+        font-size: 1.4rem;
+    }
+
+    .btn-login-submit {
+        font-size: 0.85rem;
+        padding: 0.7rem;
+    }
+
+    .login-container .huella-1 {
+        font-size: 80px;
+        opacity: 0.06;
+    }
+
+    .login-container .huella-2 {
+        font-size: 60px;
+        opacity: 0.06;
+    }
+
+    .login-form .form-header .header-icon {
+        font-size: 28px;
+        padding: 4px 14px;
+    }
+
+    .login-form .form-header {
+        margin-top: -28px;
+    }
+
     .recaptcha-container {
-        margin: 15px 0;
-        padding: 10px 0;
+        transform: scale(0.7);
+        margin: 0;
     }
 }
+
+/* ============================================================ */
+/* ===== ANIMACIONES GLOBALES ===== */
+/* ============================================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* ============================================================ */
+/* ===== PALETA ZOOTROPOLIS: CREMA Y VERDE SALVIA ===== */
+/* Se conservan las animaciones y los estilos de error y éxito. */
+/* ============================================================ */
+
+.login-container {
+    background-color: #f7f5ee;
+    background-image: linear-gradient(
+        135deg,
+        #f7f5ee 0%,
+        #f7f5ee 62%,
+        #e7ece2 100%
+    );
+}
+
+.login-form {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(104, 119, 94, 0.16);
+    box-shadow:
+        0 20px 60px rgba(56, 69, 54, 0.10),
+        0 8px 20px rgba(56, 69, 54, 0.06);
+}
+
+.login-form .form-header .header-icon {
+    border-color: #68775e;
+    box-shadow: 0 4px 15px rgba(83, 100, 76, 0.12);
+}
+
+.login-form h1 {
+    background: none;
+    color: #53644c;
+    -webkit-text-fill-color: currentColor;
+}
+
+.login-form .subtitle {
+    border-bottom-color: rgba(83, 100, 76, 0.14);
+}
+
+.login-form .subtitle span {
+    color: #53644c;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    border-color: #dce2d8;
+    background: #fbfaf6;
+}
+
+.login-form input[type="email"]:focus,
+.login-form input[type="password"]:focus {
+    border-color: #68775e;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(104, 119, 94, 0.14);
+}
+
+.recaptcha-container {
+    background: rgba(104, 119, 94, 0.04);
+    border-color: rgba(104, 119, 94, 0.18);
+}
+
+.RecoverPassword-link a {
+    color: #68775e;
+}
+
+.RecoverPassword-link a:hover {
+    color: #53644c;
+}
+
+.btn-login-submit {
+    background: linear-gradient(135deg, #68775e 0%, #53644c 100%);
+    box-shadow: 0 4px 20px rgba(83, 100, 76, 0.24);
+}
+
+.btn-login-submit:hover {
+    background: linear-gradient(135deg, #5c6c53 0%, #465840 100%);
+    box-shadow: 0 8px 30px rgba(83, 100, 76, 0.30);
+}
+
+.Register-link {
+    border-top-color: rgba(83, 100, 76, 0.14);
+}
+
+.Register-link a {
+    color: #53644c;
+}
+
+.Register-link a:hover {
+    color: #68775e;
+}
+

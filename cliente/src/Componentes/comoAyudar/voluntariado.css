@@ -1,0 +1,756 @@
+/* =====================================================
+   PÁGINA VOLUNTARIADO (FONDO Y CONTENEDOR GENERAL)
+===================================================== */
+.quiero-ser-voluntario {
+    min-height: calc(100vh - 80px);
+    padding: 30px 20px 60px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(circle at 5% 15%, rgba(148, 185, 255, 0.16), transparent 28%),
+        radial-gradient(circle at 95% 20%, rgba(148, 185, 255, 0.14), transparent 30%),
+        #f4f7fc;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: #1a3353;
+}
+
+/* ESTADOS DE CARGA Y MENSAJES */
+.mensaje-cargando,
+.mensaje-error,
+.mensaje-vacio {
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #17365f;
+}
+
+.mensaje-error { color: #d9534f; }
+
+/* =====================================================
+   1. CABECERA
+===================================================== */
+.cabecera-voluntariado {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.cabecera-voluntariado h1 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #17365f;
+    margin: 0 0 8px;
+    letter-spacing: -0.5px;
+}
+
+.cabecera-voluntariado h1::after {
+    content: "—  ♥  —";
+    display: block;
+    margin-top: 4px;
+    color: #ef806c;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 4px;
+}
+
+.cabecera-voluntariado p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #4a5d78;
+    margin: 10px 0 0;
+}
+
+/* =====================================================
+   2. STEPPER / BARRA DE PASOS SUPERIOR
+===================================================== */
+.pasos-barra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 850px;
+    margin: 0 auto 35px;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.paso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    z-index: 2;
+    min-width: 110px;
+}
+
+.circulo-paso {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #b6c8e3;
+    color: #4a5d78;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.texto-paso {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #5c6f84;
+}
+
+.paso.paso-activo .circulo-paso {
+    background: #4a80e8;
+    border-color: #4a80e8;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(74, 128, 232, 0.3);
+}
+
+.paso.paso-activo .texto-paso {
+    color: #2b5db8;
+    font-weight: 700;
+}
+
+.linea-conectora {
+    flex: 1;
+    height: 1px;
+    border-top: 2px dashed #b6c8e3;
+    margin: 0 10px 20px;
+}
+
+/* =====================================================
+   3. CONTENEDOR PRINCIPAL (ESTRUCTURA DE COLUMNAS)
+===================================================== */
+.contenedor-tarjetas-voluntariado {
+    max-width: 1400px; /* Reducido de 1450px a 1100px para centrar mejor las 2 tarjetas */
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Ahora son 2 columnas de igual tamaño */
+    gap: 28px;
+    align-items: stretch;
+}
+
+.tarjeta-proceso {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(23, 54, 95, 0.05);
+    border: 1px solid #edf2f9;
+}
+
+.cabecera-tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.badge-paso {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.badge-rosa { background: #fcece8; color: #ef806c; }
+.badge-azul { background: #e7effe; color: #4a80e8; }
+.badge-verde { background: #eaf8f0; color: #52ba85; }
+
+.texto-cabecera-tarjeta h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #17365f;
+    line-height: 1.2;
+}
+
+.texto-cabecera-tarjeta p {
+    margin: 3px 0 0;
+    font-size: 0.82rem;
+    color: #7b8fa7;
+}
+
+/* =====================================================
+   TARJETAS DE ACTIVIDAD (GRID DINÁMICO)
+===================================================== */
+.grid-actividades {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.tarjeta-actividad {
+    position: relative;
+    background: #ffffff;
+    border: 1.5px solid #eef2f8;
+    border-radius: 16px;
+    padding: 10px 10px 18px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.tarjeta-actividad:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    border-color: #cbd8e9;
+}
+
+/* Tarjeta activa / seleccionada */
+.tarjeta-actividad.actividad-activa {
+    border: 2px solid #52ba85;
+    box-shadow: 0 4px 14px rgba(82, 186, 133, 0.15);
+}
+
+.tarjeta-actividad.actividad-activa::after {
+    content: "✓";
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 22px;
+    height: 22px;
+    background-color: #52ba85;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    z-index: 5;
+    border: 2px solid #ffffff;
+}
+
+/* IMAGEN DINÁMICA DE LA BASE DE DATOS */
+.imagen-tarjeta-actividad {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+/* TEXTOS DENTRO DE LA TARJETA */
+.grid-actividades h4 {
+    margin: 4px 0 6px 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #17365f;
+    line-height: 1.2;
+}
+
+.grid-actividades p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #6b7c93;
+    line-height: 1.35;
+}
+
+/* =====================================================
+   BOTONES
+===================================================== */
+.btn-continuar {
+    margin-top: auto;
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-azul {
+    background: #4a80e8;
+    color: #ffffff;
+}
+
+.btn-azul:hover:not(:disabled) {
+    background: #396ecc;
+    transform: translateY(-1px);
+}
+
+.btn-azul:disabled {
+    background: #b6c8e3;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.btn-enviar-solicitud {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #63b98d;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.2s ease;
+}
+
+.btn-enviar-solicitud:hover {
+    background: #50a479;
+}
+
+/* =====================================================
+   4. FOOTER / MENSAJES Y BENEFICIOS
+===================================================== */
+.footer-voluntariado {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.banner-agradecimiento {
+    background: #f1f6fd;
+    border-radius: 16px;
+    padding: 18px 26px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: 1px solid #e2edfb;
+}
+
+.icono-agradecimiento {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fcece8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icono-agradecimiento img {
+    width: 24px;
+    height: 24px;
+}
+
+.texto-agradecimiento {
+    flex: 1;
+}
+
+.texto-agradecimiento h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #17365f;
+}
+
+.texto-agradecimiento p {
+    margin: 3px 0 0;
+    font-size: 0.9rem;
+    color: #4a5d78;
+}
+
+.ilustracion-agradecimiento {
+    width: 100px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ilustracion-agradecimiento img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.fila-beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.item-beneficio {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.icono-beneficio {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icono-beneficio img {
+    width: 22px;
+    height: 22px;
+}
+
+.bg-verde { background: #e3f5ec; }
+.bg-azul { background: #e5effe; }
+.bg-rosa { background: #fdeee9; }
+
+.texto-beneficio h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #17365f;
+}
+
+.texto-beneficio p {
+    margin: 3px 0 0;
+    font-size: 0.85rem;
+    color: #5c6f84;
+    line-height: 1.35;
+}
+
+/* =====================================================
+   ESTILOS PERSONALIZADOS PARA EL CALENDARIO (DAYPICKER)
+===================================================== */
+
+/* 1. DÍAS DISPONIBLES (Habilitados): Negrita y azul oscuro */
+.rdp-day:not(.rdp-day_disabled) {
+    font-weight: 800 !important;
+    color: #17365f !important;
+    font-size: 1rem !important;
+}
+
+.rdp-day:not(.rdp-day_disabled):hover {
+    background-color: #eaf8f0 !important;
+    color: #52ba85 !important;
+    border-radius: 50%;
+}
+
+/* 2. DÍA SELECCIONADO: Verde destacado con texto blanco */
+.rdp-day_selected, 
+.rdp-day_selected:hover,
+.rdp-selected {
+    background-color: #52ba85 !important;
+    color: #ffffff !important;
+    border-radius: 50% !important;
+    font-weight: 800 !important;
+}
+
+/* 3. DÍAS DESHABILITADOS (Sin turno): Apagados y grisáceos */
+.rdp-day_disabled,
+.rdp-day[disabled] {
+    opacity: 0.20 !important;
+    color: #a0aec0 !important;
+    font-weight: 400 !important;
+    cursor: not-allowed !important;
+}
+
+/* =====================================================
+   ESTILOS PARA LOS BOTONES DE HORA
+===================================================== */
+.bloque-horas {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.grid-horas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.btn-hora {
+    background: #ffffff;
+    border: 1.5px solid #e1e7f0;
+    border-radius: 12px;
+    padding: 10px 16px; 
+    color: #17365f;
+    font-weight: 800;
+    font-size: 0.90rem; 
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+
+    /* --- NUEVAS PROPIEDADES PARA PONER LAS PLAZAS DEBAJO --- */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.btn-hora:hover {
+    border-color: #4a80e8;
+    background-color: #f8fafc;
+}
+
+.btn-hora.hora-activa {
+    background: #4a80e8;
+    color: #ffffff;
+    border-color: #4a80e8;
+    box-shadow: 0 4px 14px rgba(74, 128, 232, 0.4);
+}
+
+/* --- ESTILO PARA EL TEXTO DE LAS PLAZAS LIBRES --- */
+.plazas-badge {
+    font-size: 0.80rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+/* Cuando el botón esté seleccionado (azul), mantenemos el texto blanco */
+.btn-hora.hora-activa .plazas-badge {
+    color: #ffffff;
+    opacity: 1;
+}
+
+.titulo-calendario {
+    margin: 15px 0 10px 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #17365f;
+    text-align: center;
+}
+
+.bloque-horas p {
+    margin: 15px 0 10px 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #17365f;
+    text-align: left;
+}
+
+/* =====================================================
+   VENTANA EMERGENTE (MODAL)
+===================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(23, 54, 95, 0.45); /* Fondo oscuro transparente */
+    backdrop-filter: blur(4px); /* Efecto desenfoque moderno */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal-contenido {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    animation: scaleUp 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-icono {
+    width: 50px;
+    height: 50px;
+    background: #fcece8;
+    color: #ef806c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 15px;
+}
+
+.modal-contenido h2 {
+    margin: 0 0 10px;
+    color: #17365f;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.modal-contenido p {
+    color: #5c6f84;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.modal-acciones {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-modal-cancelar,
+.btn-modal-confirmar {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-modal-cancelar {
+    background: #edf2f9;
+    color: #4a5d78;
+}
+
+.btn-modal-cancelar:hover {
+    background: #e2eaf4;
+}
+
+.btn-modal-confirmar {
+    background: #52ba85;
+    color: #ffffff;
+}
+
+.btn-modal-confirmar:hover {
+    background: #43a272;
+}
+
+/* =====================================================
+   VENTANA EMERGENTE PARA LOS MENSAJES DE ERROR O DE EXITO
+===================================================== */
+
+/* Base común para el modal de alerta */
+.modal-alerta {
+    text-align: center;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+/* Icono circular central */
+.icono-alerta {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0 auto 1.25rem auto;
+}
+
+/* ----------------------------------
+   ESTILOS DE ÉXITO (Verde)
+---------------------------------- */
+.modal-exito {
+    border-top: 6px solid #2ecc71;
+}
+
+.modal-exito .icono-alerta {
+    background-color: #e8f8f5;
+    color: #2ecc71;
+    border: 2px solid #a3e4d7;
+}
+
+.btn-modal-exito {
+    background-color: #2ecc71;
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1.5rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-modal-exito:hover {
+    background-color: #27ae60;
+    transform: translateY(-1px);
+}
+
+/* ----------------------------------
+   ESTILOS DE ERROR (Rojo/Rosa)
+---------------------------------- */
+.modal-error {
+    border-top: 6px solid #e74c3c;
+}
+
+.modal-error .icono-alerta {
+    background-color: #fadbd8;
+    color: #e74c3c;
+    border: 2px solid #f5b7b1;
+}
+
+.btn-modal-error {
+    background-color: #e74c3c;
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1.5rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-modal-error:hover {
+    background-color: #c0392b;
+    transform: translateY(-1px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 1200px) {
+    .contenedor-tarjetas-voluntariado {
+        grid-template-columns: 1fr; /* En tablets y móviles pasa a 1 sola columna */
+        max-width: 550px;
+    }
+
+    .grid-actividades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fila-beneficios {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .grid-actividades {
+        grid-template-columns: 1fr;
+    }
+}
