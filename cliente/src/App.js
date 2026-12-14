@@ -12,6 +12,7 @@ import ComoAyudar from './Componentes/comoAyudar/comoAyudar';
 import Donar from './Componentes/comoAyudar/donar';
 import Acogida from './Componentes/comoAyudar/acogida';
 import Voluntariado from './Componentes/comoAyudar/voluntariado';
+import Perfil from './Componentes/perfil/perfil.jsx';
 import { PawPrint, Handshake, Heart, CalendarDays, Mail } from 'lucide-react';
 
 {/* Componente principal */}
@@ -33,6 +34,7 @@ function App() {
         <Route path="/donar" element={<Donar />} />
         <Route path="/acogida" element={<Acogida />} />
         <Route path="/voluntariado" element={<Voluntariado />} />
+        <Route path="/perfil" element={<Perfil />} />
         {/* Añade más rutas aquí */}
       </Routes>
 

@@ -79,7 +79,7 @@ const Navbar = () => {
 
                             {menuUsuario && (
                                 <div className="dropdown">
-                                    <Link to="/Perfil">Mi perfil</Link>
+                                    <Link to="/perfil">Mi perfil</Link>
                                     <Link to="/verMisApadrinamientos">Mis apadrinamientos</Link>
                                     <Link to="/verMisSolicitudesCasaAcogida">Mis solicitudes para casa de acogida</Link>
                                     <Link to="/verDonaciones">Mis donaciones</Link>

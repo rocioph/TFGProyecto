@@ -45,26 +45,6 @@ const RecoverPassword = () => {
 
   return (
     <div className="recover-container">
-      <div className="huella-1">🐾</div>
-      <div className="huella-2">🐾</div>
-      <div className="huella-3">🐾</div>
-      <div className="huella-4">🐾</div>
-      <div className="huella-5">🐾</div>
-      <div className="huella-6">🐾</div>
-      <div className="huella-7">🐾</div>
-      <div className="huella-8">🐾</div>
-      <div className="huella-9">🐾</div>
-      <div className="huella-10">🐾</div>
-      <div className="huella-11">🐾</div>
-      <div className="huella-12">🐾</div>
-      <div className="huella-13">🐾</div>
-      <div className="huella-14">🐾</div>
-      <div className="huella-15">🐾</div>
-      <div className="huella-16">🐾</div>
-      <div className="huella-17">🐾</div>
-      <div className="huella-18">🐾</div>
-      <div className="huella-19">🐾</div>
-      <div className="huella-20">🐾</div>
 
       <div className="recover-form">
         <h1>¿Has olvidado tu contraseña?</h1>

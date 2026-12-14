@@ -17,7 +17,7 @@ app.use(express.json());
 app.use(cors({
   origin: 'http://localhost:3000',
   methods: ['GET','POST','PUT','DELETE','OPTIONS'],
-  allowedHeaders: ['Content-Type'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
 // ********************************************************************Ruta de login********************************************************************//
@@ -515,6 +515,40 @@ app.post('/api/voluntariado/inscripciones', async (req, res) => {
   
 });
 
+function verificarToken(req, res, next) {
+  const autorizacion = req.headers.authorization;
+  const token = autorizacion?.split(" ")[1];
+
+  if (!token) {
+    return res.status(401).json({ message: "Falta el token de autenticación" });
+  }
+
+  try {
+    req.user = jwt.verify(token, JWT_SECRET);
+    next();
+  } catch (error) {
+    return res.status(401).json({ message: "Token inválido o caducado" });
+  }
+}
+
+app.get('/api/perfil', verificarToken, async (req, res) => {
+
+  try{
+
+    const usuarioId = req.user.id; 
+
+    const [usuarios] = await db
+      .promise()
+      .query("SELECT nombre, apellidos, email FROM usuarios WHERE id = ?", [usuarioId]);
+
+    return res.status(200).json({ user: usuarios[0] });
+
+  }catch (error) {
+    console.error("❌ Error al obtener el perfil", error);
+    res.status(500).json({ message: "Error interno del servidor" });
+  }
+
+});
 
 // Inicia el servidor
 app.listen(5000, () => console.log('Servidor escuchando en http://localhost:5000'));
