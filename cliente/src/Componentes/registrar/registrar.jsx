@@ -16,6 +16,7 @@ const Registrar = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        
         if(password != confirmPassword)
         {
             setError("Las contraseñas no coinciden");
@@ -30,7 +31,7 @@ const Registrar = () => {
         setIsSubmitting(true);
 
         try {
-            const res = await fetch("http://localhost:5000/api/registro", {
+            const res = await fetch("http://localhost:5000/api/auth/register", {
                 method: "POST", 
                 headers: { "Content-Type": "application/json" }, 
                 body: JSON.stringify({ nombre, apellidos, email, password}), 
@@ -39,12 +40,20 @@ const Registrar = () => {
             const data = await res.json().catch(() => ({}));
 
             if (!res.ok) {
-                setError(data.message || "Email ya en uso");
+                setError(data.message);
+                return;
+            }
+
+            //comprueba que la respuesta correcta incluye el token y el usuario
+            if(!data.token || !data.user)
+            {
+                setError("El servidor no devolvio los datos esperados");
                 return;
             }
 
             localStorage.setItem("token", data.token);
             localStorage.setItem("rol", data.user.rol);
+            localStorage.setItem("usuarioId", data.user.id);
             setSuccess(true);
                 
             setTimeout(() => {

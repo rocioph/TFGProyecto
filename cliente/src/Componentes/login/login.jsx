@@ -3,7 +3,7 @@ import "./login.css";
 import ReCAPTCHA from "react-google-recaptcha";
 import { Link, useNavigate } from "react-router-dom";
 
-const SITE_KEY = "6LfBZ90rAAAAAC25LdoRUG4SJmpIJ5QKfgaAsQ_Q";
+const SITE_KEY = process.env.REACT_APP_RECAPTCHA_SITE_KEY;
 
 //declara el componente Login
 const Login = () => {
@@ -72,7 +72,7 @@ const Login = () => {
     try {
 
         //hace una peticion HTTP a tu backend usando fetch
-        const res = await fetch("http://localhost:5000/api/login", {
+        const res = await fetch("http://localhost:5000/api/auth/login", {
             method: "POST", //indica que enviamos datoa
             headers: { "Content-Type": "application/json" }, //especifica que el cuerpo es JSON
             body: JSON.stringify({ email, password, recaptchaToken }), //convierte el email y password a texto JSON para enviarlo al servidor 
@@ -82,7 +82,7 @@ const Login = () => {
 
       //detecta respuesta de error
       if (!res.ok) {
-        setError(data.message || "Email o contraseña incorrectos.");
+        setError(data.message);
         resetRecaptcha();
         return;
 
@@ -97,16 +97,10 @@ const Login = () => {
       }
 
       localStorage.setItem("token", data.token);
-
-      if (data.user.rol != null) {
-        localStorage.setItem("rol", data.user.rol);
-      }
-
-      if (data.user.id != null) {
-        localStorage.setItem("usuarioId", data.user.id);
-      }
-
+      localStorage.setItem("rol", data.user.rol);
+      localStorage.setItem("usuarioId", data.user.id);
       setSuccess(true);
+      
       setTimeout(() => {
                     window.location.href = "/";
         }, 2000);

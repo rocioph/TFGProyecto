@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import "./navbar.css";
+import { User } from 'lucide-react';
 
 const Navbar = () => {
     const token = localStorage.getItem("token");
@@ -69,26 +70,9 @@ const Navbar = () => {
                     {/* Menú USUARIO */}
                     {token && rol === "usuario" && (
                         <div className="usuario-menu">
-                            <button
-                                className="icon"
-                                onClick={() => setMenuUsuario(!menuUsuario)}
-                                aria-label="Menú usuario"
-                            >
-                                <FaUserCircle size={32} />
-                            </button>
-
-                            {menuUsuario && (
-                                <div className="dropdown">
-                                    <Link to="/perfil">Mi perfil</Link>
-                                    <Link to="/verMisApadrinamientos">Mis apadrinamientos</Link>
-                                    <Link to="/verMisSolicitudesCasaAcogida">Mis solicitudes para casa de acogida</Link>
-                                    <Link to="/verDonaciones">Mis donaciones</Link>
-                                    <Link to="/verMisSolicitudesAdoptar">Mis solicitudes de adopción</Link>
-                                    <Link to="/verMisCitas">Mis citas</Link>
-                                    <Link to="/verMisAdopciones">Mis adopciones</Link>
-                                    <button onClick={Logout}>Cerrar sesión</button>
-                                </div>
-                            )}
+                            <NavLink to="/perfil">
+                                <span className="icon" aria-hidden="true"><User /></span>
+                            </NavLink>
                         </div>
                     )}
 

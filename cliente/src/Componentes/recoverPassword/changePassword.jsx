@@ -35,9 +35,9 @@ const ChangePassword = () => {
             setError("Token no válido. Solicita un nuevo enlace.");
             return;
         }
-
+        
         try {
-            const res = await fetch("http://localhost:5000/api/changePassword", {
+            const res = await fetch("http://localhost:5000/api/pswd/changePassword", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
