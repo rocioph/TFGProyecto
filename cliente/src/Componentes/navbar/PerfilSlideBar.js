@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { User, Heart, CalendarDays, PawPrint, Handshake, Camera, LogOut } from 'lucide-react';
-import React, { useState } from "react";
+import { User, Heart, CalendarDays, PawPrint, Handshake, Camera, LogOut, Users, UserRoundStar } from 'lucide-react';
+import "./PerfilSlideBar.css"
 
 export const PerfilSidebar = ({ usuario, fotoPerfil, onFotoSeleccionada }) =>
 {
@@ -13,20 +13,20 @@ export const PerfilSidebar = ({ usuario, fotoPerfil, onFotoSeleccionada }) =>
         navigate("/");
     };
 
-    const [menuAdmin, setMenuAdmin] = useState(false);
-    const [menuSuperAdmin, setSuperAdmin] = useState(false);
-    const [menuUsuario, setUsuario] = useState(true);
-
-    if(usuario.rol === "Superadministrador"){
-        setSuperAdmin(true);
-        setUsuario(false);
-    }
-    
-    if(usuario.rol === "Administrador")
-    {
-        setMenuAdmin(true);
-        setUsuario(false);
-    }
+    const rol = (usuario?.rol || "").toLowerCase();
+    const menuSuperAdmin = rol === "superadministrador";
+    const menuAdmin = rol === "administrador";
+    const menuUsuario = rol === "usuario";
+    const textoRol = menuSuperAdmin
+        ? "Superadministrador"
+        : menuAdmin
+            ? "Administrador"
+            : "Usuario registrado";
+    const claseRol = menuSuperAdmin
+        ? "superadmin"
+        : menuAdmin
+            ? "admin"
+            : "usuario";
 
     return (
     <aside className="perfil-slidebar">
@@ -65,7 +65,8 @@ export const PerfilSidebar = ({ usuario, fotoPerfil, onFotoSeleccionada }) =>
             </div>
 
             <h2>{usuario.nombre} {usuario.apellidos}</h2>
-            <p>Usuario registrado</p>
+
+            <p className={`perfil-rol perfil-rol--${claseRol}`}>{textoRol}</p>
 
         </div>
 
@@ -104,27 +105,13 @@ export const PerfilSidebar = ({ usuario, fotoPerfil, onFotoSeleccionada }) =>
             {menuSuperAdmin && (
                 <>
                     <div className="perfil-menu-item">
-                        <span className="icono-perfil-slidebar" aria-hidden="true"><Handshake /></span>
+                        <span className="icono-perfil-slidebar" aria-hidden="true"><Users /></span>
                         <NavLink to="/">Gestión de usuarios</NavLink>
                     </div>
 
                     <div className="perfil-menu-item">
-                        <span className="icono-perfil-slidebar" aria-hidden="true"><Handshake /></span>
-                        <NavLink to="/">Gestión de administradores</NavLink>
-                    </div>
-                </>
-            )}
-
-            {menuSuperAdmin && (
-                <>
-                    <div className="perfil-menu-item">
-                        <span className="icono-perfil-slidebar" aria-hidden="true"><Handshake /></span>
-                        <NavLink to="/">Gestión de usuarios</NavLink>
-                    </div>
-
-                    <div className="perfil-menu-item">
-                        <span className="icono-perfil-slidebar" aria-hidden="true"><Handshake /></span>
-                        <NavLink to="/">Gestión de administradores</NavLink>
+                        <span className="icono-perfil-slidebar" aria-hidden="true"><UserRoundStar /></span>
+                        <NavLink to="/administrador">Gestión de administradores</NavLink>
                     </div>
                 </>
             )}

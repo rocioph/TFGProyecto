@@ -65,4 +65,41 @@ async function actualizarUsuario(id, nombre, apellidos, email) {
   );
 }
 
-module.exports = { buscarUsuarioPorEmail, anadirUsuario, buscarUsuarioPorId, actualizarPswd, actualizarFoto, eliminarFoto, actualizarUsuario };
+async function listarAdministradores() {
+  const [results] = await db
+    .promise()
+    .query("SELECT * FROM usuarios WHERE rol = ?",
+      ["Administrador"]
+    );
+
+    return results;
+}
+
+async function activarAdministrador(id) {
+  await db
+    .promise()
+    .query("UPDATE usuarios SET estado = ? WHERE id = ?",
+      ["Activo", id]
+    );
+}
+
+async function desactivarAdministrador(id) {
+  await db
+    .promise()
+    .query("UPDATE usuarios SET estado = ? WHERE id = ?",
+      ["Desactivado", id]
+    );
+}
+
+module.exports = { 
+  buscarUsuarioPorEmail, 
+  anadirUsuario, 
+  buscarUsuarioPorId, 
+  actualizarPswd, 
+  actualizarFoto, 
+  eliminarFoto, 
+  actualizarUsuario,
+  listarAdministradores,
+  activarAdministrador,
+  desactivarAdministrador
+ };

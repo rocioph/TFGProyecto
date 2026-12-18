@@ -7,7 +7,7 @@ require("dotenv").config();
 const authRouter = require("./routes/auth");
 const pswdRouter = require("./routes/password");
 const profileRouter = require("./routes/profile");
-
+const superAdminRouter = require("./routes/administrador")
 
 const db = require('./database/db');
 
@@ -30,6 +30,7 @@ app.use(
   express.static(path.join(__dirname, "uploads"))
 );
 app.use("/api/me", profileRouter);
+app.use("/api/me/profile", superAdminRouter);
 
 
 

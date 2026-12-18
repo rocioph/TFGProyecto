@@ -1,0 +1,425 @@
+/* Ampliar el layout de perfil cuando está la tabla de administradores */
+.perfil-layout:has(.tabla-administradores-card) {
+  width: min(1360px, calc(100% - 40px));
+  grid-template-columns: 250px minmax(0, 1fr);
+}
+
+/* Panel derecho */
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Cabecera: título + subtítulo a la izquierda, botón a la derecha */
+.admin-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-cabecera-izq {
+  min-width: 0;
+}
+
+.admin-cabecera h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.admin-subtitulo {
+  margin: 4px 0 0 56px;
+  color: #54614f;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+/* Botón "+ Crear administrador" */
+.btn-add-admin {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #5b6d54;
+  box-shadow: 0 6px 16px rgba(56, 69, 54, 0.16);
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  overflow: hidden;
+}
+
+.btn-add-admin:hover {
+  background: #4b5b45;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(56, 69, 54, 0.22);
+}
+
+.btn-add-admin a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  color: #f7f5ee;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-add-admin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-add-admin-icon svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.5;
+  color: #f7f5ee;
+}
+
+.btn-add-admin:has(a:focus-visible) {
+  outline: 3px solid #9aab8f;
+  outline-offset: 3px;
+}
+
+/* Tarjeta contenedora de la tabla */
+.tabla-administradores-card {
+  background: rgba(247, 245, 238, 0.96);
+  border: 1px solid rgba(83, 100, 76, 0.14);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 28px rgba(56, 69, 54, 0.08);
+  overflow: hidden;
+}
+
+.tabla-administradores-scroll {
+  width: 100%;
+  overflow-x: visible;
+}
+
+/* Tabla */
+.tabla-administradores {
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tabla-administradores thead th {
+  padding: 13px 18px;
+  background: #e9ede2;
+  color: #4b5846;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabla-administradores thead th:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.tabla-administradores thead th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.tabla-administradores tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(83, 100, 76, 0.12);
+  vertical-align: middle;
+  color: #384536;
+  font-size: 0.95rem;
+}
+
+.tabla-administradores tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabla-administradores tbody tr:hover {
+  background: rgba(232, 235, 223, 0.45);
+}
+
+/* Celda de usuario (avatar + nombre) */
+.admin-usuario-celda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #53644c;
+  color: #f7f5ee;
+  flex-shrink: 0;
+}
+
+.admin-nombre {
+  font-weight: 600;
+  color: #2f3a2d;
+}
+
+/* Correo */
+.admin-correo {
+  color: #566352;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Celda de rol (píldora con icono + texto) */
+.admin-rol-celda {
+  white-space: nowrap;
+}
+
+.admin-rol-celda .admin-rol-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #e8ebdf;
+  border: 1px solid #d2dac7;
+  color: #465742;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.admin-rol-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.admin-rol-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.admin-rol {
+  line-height: 1.2;
+}
+
+.admin-rol-celda:has(.lucide-crown) .admin-rol-pill,
+.admin-rol-pill--super {
+  background: #f4eddd !important;
+  border-color: #e6d9b8 !important;
+  color: #796238 !important;
+}
+
+.admin-rol-pill--super .admin-rol-icon {
+  color: #c89b2b;
+}
+
+.admin-rol-celda:has(.lucide-shield) .admin-rol-pill,
+.admin-rol-pill--admin {
+  background: #e8ebdf;
+  border-color: #d2dac7;
+  color: #465742;
+}
+
+.admin-rol-pill--admin .admin-rol-icon {
+  color: #3f573d;
+}
+
+/* Celda de estado (píldora con punto + texto) */
+.admin-estado-celda {
+  white-space: nowrap;
+}
+
+.admin-estado-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.punto-estado {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.admin-estado {
+  line-height: 1.2;
+}
+
+.admin-estado-pill--activo {
+  background: #e5efe3;
+  border-color: #cfe0cb;
+  color: #3c6238;
+}
+
+.admin-estado-pill--desact {
+  background: #f8e6e4;
+  border-color: #eccbc7;
+  color: #9e3d35;
+}
+
+/* Acciones */
+.admin-acciones-celda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.admin-acciones-celda button {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.admin-acciones-celda button:hover {
+  transform: translateY(-1px);
+}
+
+.admin-acciones-celda button:focus-visible {
+  outline: 3px solid #9aab8f;
+  outline-offset: 2px;
+}
+
+.accion-btn-editar {
+  background: transparent;
+  border: 1.5px solid #d5dbd2;
+  color: #4b5846;
+}
+
+.accion-btn-editar:hover {
+  background: #eef1ea;
+  border-color: #b7c1b2;
+}
+
+.accion-btn-estado--pausar {
+  background: #f7e4e2;
+  border: 0;
+  color: #c83e37;
+}
+
+.accion-btn-estado--pausar:hover {
+  background: #f2d5d1;
+}
+
+.accion-btn-estado--activar {
+  background: #e1efe0;
+  border: 0;
+  color: #38763d;
+}
+
+.accion-btn-estado--activar:hover {
+  background: #d2e6d1;
+}
+
+/* Estado vacío ("No hay administradores que mostrar") */
+.admin-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 52px 24px;
+  gap: 10px;
+}
+
+.admin-vacio-icono {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e8ebdf;
+  color: #53644c;
+  margin-bottom: 4px;
+}
+
+.admin-vacio h2 {
+  margin: 0 !important;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #384536;
+}
+
+.admin-vacio p {
+  margin: 0 0 8px !important;
+  max-width: 420px;
+  color: #5c6858;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Banner inferior de información importante */
+.info-tabla-admin {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 22px;
+  margin-top: 2px;
+  background: rgba(247, 245, 238, 0.96);
+  border: 1px solid rgba(83, 100, 76, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(56, 69, 54, 0.06);
+}
+
+.info-tabla-icono {
+  color: #465742;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.info-tabla-texto h5 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #384536;
+}
+
+.info-tabla-texto p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #54614f;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .perfil-layout:has(.tabla-administradores-card) {
+    grid-template-columns: 1fr;
+    width: min(100% - 28px, 100%);
+  }
+
+  .admin-subtitulo {
+    margin-left: 0;
+  }
+
+  .tabla-administradores-scroll {
+    overflow-x: auto;
+  }
+
+  .tabla-administradores {
+    min-width: 680px;
+  }
+}
