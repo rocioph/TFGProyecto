@@ -103,6 +103,31 @@
   font-weight: 700;
 }
 
+.perfil-cerrar-sesion {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #8d463e;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.perfil-cerrar-sesion:hover {
+  background: #f3e7e3;
+  color: #763a34;
+}
+
 .perfil-layout h1 {
   margin: 0 0 8px;
   color: var(--perfil-verde);
@@ -260,6 +285,89 @@
 
 .btn-perfil svg {
   flex-shrink: 0;
+}
+
+.button-eliminar-foto,
+.btn-updateUser,
+.btn-cancelar-edicion {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.button-eliminar-foto {
+  margin: 0 auto 22px;
+  border-color: #a45b52;
+  background: transparent;
+  color: #8d463e;
+}
+
+.perfil-editar-foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.button-eliminar-foto:hover {
+  background: #8d463e;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.acciones-edicion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-cancelar-edicion {
+  border-color: #89947f;
+  background: transparent;
+  color: #53644c;
+}
+
+.btn-cancelar-edicion:hover {
+  background: #e8ebdf;
+  border-color: #53644c;
+  transform: translateY(-1px);
+}
+
+.btn-updateUser {
+  background: #53644c;
+  color: #fff;
+}
+
+.btn-updateUser:hover:not(:disabled) {
+  background: #3f503a;
+  transform: translateY(-1px);
+}
+
+.btn-updateUser:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.perfil-layout button:focus-visible,
+.perfil-layout a:focus-visible {
+  outline: 3px solid #9aab8f;
+  outline-offset: 3px;
+}
+
+.perfil-guardado {
+  margin: 0;
+  color: #53644c;
+  font-weight: 600;
 }
 
 .tarjeta-cambiarPswd {

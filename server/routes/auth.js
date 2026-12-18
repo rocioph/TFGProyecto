@@ -46,7 +46,7 @@ router.post('/login', async (req, res) => {
 
     //Generar token
     const token = jwt.sign(
-      { id: user.id, email: user.email, rol: user.rol },
+      { id: user.id, email: user.email, rol: user.rol, type: "session" },
       JWT_SECRET,
       { expiresIn: '24h' }
     );
@@ -91,7 +91,7 @@ router.post('/register', async (req, res) => {
     const result = await anadirUsuario(nombre, apellidos, email, hashedPassword);
     
     const token = jwt.sign(
-      { id: result.insertId, email, rol: "usuario" },
+      { id: result.insertId, email, rol: "usuario", type: "session" },
       JWT_SECRET,
       { expiresIn: '24h' }
     );

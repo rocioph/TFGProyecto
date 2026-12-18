@@ -11,12 +11,6 @@ const Navbar = () => {
     const [menuAdmin, setMenuAdmin] = useState(false);
     const [menuUsuario, setMenuUsuario] = useState(false);
 
-    const Logout = () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("rol");
-        window.location.href = "/";
-    };
-
     return (
         <nav className="navbar">
             <div className="nav-container">
@@ -61,7 +55,6 @@ const Navbar = () => {
                                     <Link to="/gestionarAcogida">Gestionar casas de acogida</Link>
                                     <Link to="/gestionarSolicitudes">Gestionar solicitudes</Link>
                                     <Link to="/verDonaciones">Ver donaciones</Link>
-                                    <button onClick={Logout}>Cerrar sesión</button>
                                 </div>
                             )}
                         </div>

@@ -52,4 +52,17 @@ async function actualizarFoto(id, nombreFoto) {
   );
 }
 
-module.exports = { buscarUsuarioPorEmail, anadirUsuario, buscarUsuarioPorId, actualizarPswd, actualizarFoto };
+async function eliminarFoto(id) {
+  await db.promise().query(
+    "UPDATE usuarios SET foto = NULL where id = ?", [id]
+  );
+}
+
+async function actualizarUsuario(id, nombre, apellidos, email) {
+  await db.promise().query(
+    "UPDATE usuarios SET nombre = ?, apellidos = ?, email = ? where id = ?", 
+    [nombre, apellidos, email, id]
+  );
+}
+
+module.exports = { buscarUsuarioPorEmail, anadirUsuario, buscarUsuarioPorId, actualizarPswd, actualizarFoto, eliminarFoto, actualizarUsuario };

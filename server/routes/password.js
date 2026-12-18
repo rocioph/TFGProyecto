@@ -59,7 +59,7 @@ router.post('/recoverPassword', async (req, res) => {
 // ********************************************************************Ruta para cambiar la contraseña********************************************************************//
 router.post('/changePassword', async (req, res) => {
 
-  const { pass, passConfirmed, token} = req.body;
+  const { pass, passConfirmed, token, currentPass} = req.body;
 
   // Validar campos obligatorios
   if (!pass || !passConfirmed || !token) {
@@ -74,15 +74,34 @@ router.post('/changePassword', async (req, res) => {
   try{
     // Verificar y decodificar el token
     const decoded = jwt.verify(token, JWT_SECRET);
-    
-    if (decoded.type !== "password_recovery") {
-        return res.status(401).json({ message: "Token no válido para recuperar contraseña" });
+
+    const esRecuperacion = decoded.type === "password_recovery";
+    const esSesion = decoded.type === "session";
+
+    if (!esRecuperacion && !esSesion) {
+      return res.status(401).json({ message: "Tipo de token no válido" });
+    }
+
+    if (esSesion && !currentPass) {
+      return res.status(400).json({ message: "Falta la contraseña actual" });
+    }
+
+    const userResults = await buscarUsuarioPorId(decoded.id);
+
+    if (!userResults) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
+
+    if (esSesion) {
+      const coincide = await bcrypt.compare(currentPass, userResults.password);
+
+      if (!coincide) {
+        return res.status(401).json({ message: "La contraseña actual es incorrecta" });
+      }
     }
 
     // Hash de la contraseña
     const hashedPassword = await bcrypt.hash(pass, 10);
-
-    const userResults = await buscarUsuarioPorId(decoded.id);
 
     // Actualizar la contraseña en la base de datos
     await actualizarPswd(hashedPassword, userResults.id);

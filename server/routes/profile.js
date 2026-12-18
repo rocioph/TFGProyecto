@@ -5,7 +5,7 @@ const path = require('path');
 const fs = require("fs"); //permite trabajar con archivos
 
 const {verificarToken} = require("./verificarToken");
-const { buscarUsuarioPorId, actualizarFoto } = require("../database/usuarios");
+const { buscarUsuarioPorId, actualizarFoto, eliminarFoto, actualizarUsuario } = require("../database/usuarios");
 const {almacenamiento, subirFoto} = require("./subirFoto");
 
 /* path_join: 
@@ -102,5 +102,65 @@ router.put(
   }
 );
 
+router.delete("/profile", verificarToken, async (req, res) => {
+  try {
+    const usuario = await buscarUsuarioPorId(req.user.id);
+
+    if (!usuario) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
+
+    // Deja la columna foto en NULL
+    await eliminarFoto(req.user.id);
+
+    // Borra el archivo guardado en el servidor
+    if (usuario.foto) {
+      const rutaFoto = path.join(
+      carpetaFotos,
+      path.basename(usuario.foto)
+      );
+
+      try {
+        await fs.promises.unlink(rutaFoto);
+      } catch (error) {
+        // Si el archivo ya no estaba, seguimos: la BD ya quedó actualizada.
+        if (error.code !== "ENOENT") {
+          throw error;
+        }
+      }
+    }
+
+      return res.status(200).json({ message: "Foto eliminada correctamente" });
+    } catch (error) {
+        console.error("Error eliminando la foto:", error);
+        return res.status(500).json({ message: "Error al eliminar la foto" });
+    }
+});
+
+router.patch("/profile", verificarToken, async (req, res) => {
+  try {
+    const usuario = await buscarUsuarioPorId(req.user.id);
+
+    if (!usuario) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
+
+    const nombre = req.body.nombre;
+    const apellidos = req.body.apellidos;
+    const email = req.body.email;
+    
+    if (typeof nombre !== "string" || !nombre.trim()) {
+      return res.status(400).json({ message: "El nombre es obligatorio" });
+    }
+
+    await actualizarUsuario(req.user.id, nombre.trim(), apellidos.trim(), email.trim());
+
+    return res.status(200).json({ message: "Perfil actualizado" });
+
+  } catch (error) {
+    console.error("Error actualizando el perfil:", error);
+    return res.status(500).json({ message: "Error interno del servidor" });
+  }
+});
 
 module.exports = router;
